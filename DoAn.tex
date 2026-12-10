@@ -1,0 +1,153 @@
+\documentclass[a4paper,13pt,oneside]{extreport}
+
+\usepackage[utf8]{vietnam}
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=3cm, right=2cm]{geometry}
+
+\usepackage{graphicx}
+\usepackage{fancybox}
+\usepackage{indentfirst}
+\usepackage{amsthm, latexsym, amsmath, amssymb, amsbsy}
+\usepackage{mathptmx} % Font Times New Roman hỗ trợ tốt PDF
+\usepackage{array, multirow, booktabs}
+\usepackage{enumitem}
+\usepackage{subfiles}
+\usepackage{titlesec, titletoc}
+\usepackage{chngcntr}
+\usepackage{pdflscape, afterpage, capt-of}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage[ruled,vlined]{algorithm2e}
+\usepackage{fancyhdr}
+\usepackage{appendix}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{listings, float, subcaption, xurl}
+\usepackage[nonumberlist, nopostdot, nogroupskip, acronym]{glossaries}
+\usepackage{glossary-superragged}
+\setglossarystyle{superraggedheaderborder}
+\usepackage{setspace, parskip}
+\usepackage{tocbasic}
+
+% ===================================================
+% === 1. CẤU HÌNH NHANH CHO TỪNG MÔN (SỬA TẠI ĐÂY) ===
+% ===================================================
+\newcommand{\SUBJECT}{IT3190 --- Nhập môn Học máy và Khai phá dữ liệu}
+\newcommand{\SEMESTER}{2026.1}
+\newcommand{\TITLE}{BÁO CÁO BÀI TẬP LỚN}
+\newcommand{\AUTHOR}{NGUYỄN ĐÌNH DŨNG}
+
+% ===================================================
+% === 2. TÀI LIỆU THAM KHẢO & TỪ VIẾT TẮT ===
+% ===================================================
+\usepackage[backend=biber,style=ieee]{biblatex}
+\addbibresource{Danh_sach_tai_lieu_tham_khao.bib}
+\input{Tu_viet_tat}
+
+\renewcommand\appendixname{PHỤ LỤC}
+\renewcommand\appendixpagename{PHỤ LỤC}
+\renewcommand\appendixtocname{PHỤ LỤC}
+
+% ===================================================
+% === 3. HEADER / FOOTER ===
+% ===================================================
+\setlength{\headheight}{16pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyhead[L]{\textbf{\SUBJECT}}
+  \fancyhead[R]{\textbf{\SEMESTER}}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0.5pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+% ===================================================
+% === 4. ĐỊNH DẠNG CHƯƠNG / MỤC ===
+% ===================================================
+\titleformat{\chapter}[hang]{\Large\bfseries}{CHƯƠNG \thechapter.\ }{0.5em}{}
+\titlespacing*{\chapter}{0pt}{-20pt}{20pt}
+
+\titleformat{\section}[hang]{\bfseries}{\thechapter.\arabic{section}\ \ \ \ }{0pt}{}
+\titlespacing{\section}{0pt}{\parskip}{0.5\parskip}
+
+\titleformat{\subsection}[hang]{\bfseries}{\thechapter.\arabic{section}.\arabic{subsection}\ \ \ \ }{0pt}{}
+\titlespacing{\subsection}{30pt}{\parskip}{0.5\parskip}
+
+\renewcommand\thesubsubsection{\alph{subsubsection}}
+\titleformat{\subsubsection}[hang]{\bfseries}{\alph{subsubsection}, \ }{0pt}{}
+\titlespacing{\subsubsection}{50pt}{\parskip}{0.5\parskip}
+
+\usepackage{hyperref}
+\hypersetup{pdfborder = {0 0 0}, pdftitle={\TITLE}, pdfauthor={\AUTHOR}}
+\usepackage[all]{hypcap}
+
+% Trỏ đúng thư mục Hinhve của bạn (dùng được cả khi biên dịch lẻ từng chương)
+\graphicspath{{Hinhve/}{../Hinhve/}{figures/}{../figures/}}
+
+\counterwithin{figure}{chapter}
+\counterwithin{table}{chapter}
+
+\title{\bf \TITLE}
+\author{\AUTHOR}
+\setcounter{secnumdepth}{3}
+\theoremstyle{definition}
+\newtheorem{example}{Ví dụ}[chapter]
+
+\setstretch{1.2}
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{15pt}
+
+\renewbibmacro*{volume+number}{%
+  \printfield{volume}%
+  \setunit*{(}%
+  \printfield{number}%
+  \setunit*{)}%
+}
+
+% ===================================================
+% === 5. NỘI DUNG CHÍNH ===
+% ===================================================
+\begin{document}
+
+% --- TRANG BÌA ---
+\subfile{Bia}
+%\subfile{Bia_lot}
+
+% --- CÁC PHẦN MỞ ĐẦU (Bỏ dấu % để bật khi cần) ---
+\pagenumbering{roman}
+%\subfile{LoiNoiDau}
+%\subfile{PhanCong}
+
+% --- MỤC LỤC ---
+\newpage
+\titlecontents{chapter}[0.0cm]{\bfseries\vspace{0.3cm}}{{\bfseries\scshape CHƯƠNG \thecontentslabel.\ }}{}{\titlerule*[0.3pc]{.}\contentspage}
+\titlecontents{section}[0.0cm]{\vspace{0.2cm}}{\thecontentslabel \ }{}{\titlerule*[0.3pc]{.}\contentspage}
+\titlecontents{subsection}[1.0cm]{\vspace{0.15cm}}{\thecontentslabel \ }{}{\titlerule*[0.3pc]{.}\contentspage}
+
+\addtocontents{toc}{\protect\thispagestyle{empty}}
+\tableofcontents
+\thispagestyle{empty}
+\cleardoublepage
+
+% --- BẮT ĐẦU ĐÁNH SỐ TRANG Ả RẬP ---
+\newpage
+\pagenumbering{arabic}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textbf{\SUBJECT}}
+\fancyhead[R]{\textbf{\SEMESTER}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+
+% --- DANH SÁCH CHƯƠNG MẪU ---
+\subfile{Chuong/chuong1}
+\subfile{Chuong/chuong2}
+\subfile{Chuong/chuong3}
+\subfile{Chuong/chuong4}
+\subfile{Chuong/chuong5}
+\subfile{Chuong/chuong6}
+
+% --- TÀI LIỆU THAM KHẢO (Bỏ dấu % khi có trích dẫn) ---
+%\newpage
+%\nocite{*}
+%\printbibliography[heading=bibintoc, title={TÀI LIỆU THAM KHẢO}]
+
+\end{document}
